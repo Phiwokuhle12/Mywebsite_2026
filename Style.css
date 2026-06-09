@@ -1,0 +1,212 @@
+/* =========================
+   GLOBAL RESET
+========================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+html, body {
+    width: 100%;
+    overflow-x: hidden;
+}
+
+/* =========================
+   BODY
+========================= */
+body {
+    background-color: #2f3b4c;
+    color: #ffffff;
+    line-height: 1.6;
+}
+
+/* =========================
+   HEADER
+========================= */
+header {
+    background-color: #1f2a38;
+    padding: 20px;
+    text-align: center;
+}
+
+header h1 {
+    margin-bottom: 10px;
+    color: #ffffff;
+}
+
+/* =========================
+   NAVIGATION
+========================= */
+nav {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 10px;
+}
+
+nav a {
+    color: #cfd6dd;
+    text-decoration: none;
+    font-weight: bold;
+    padding: 8px 12px;
+    transition: 0.3s;
+}
+
+nav a:hover {
+    color: #ffffff;
+    border-bottom: 2px solid #ffffff;
+}
+
+/* =========================
+   SLIDESHOW
+========================= */
+.slideshow {
+    width: 100%;
+    height: 400px;
+    background-size: cover;
+    background-position: center;
+    border-bottom: 4px solid #1f2a38;
+}
+
+/* =========================
+   MAIN CONTENT
+========================= */
+.main {
+    width: 85%;
+    max-width: 1000px;
+    margin: 30px auto;
+    background-color: #3b4a5c;
+    padding: 25px;
+    border-radius: 10px;
+}
+
+.main h2 {
+    margin-bottom: 10px;
+}
+
+.main p {
+    color: #d0d7de;
+    margin-bottom: 10px;
+}
+
+/* =========================
+   STAFF SECTION
+========================= */
+.staff h3 {
+    margin-top: 15px;
+}
+
+.staff p {
+    color: #d0d7de;
+}
+
+hr {
+    border: 0;
+    height: 1px;
+    background-color: #1f2a38;
+    margin: 15px 0;
+}
+
+/* =========================
+   FORM (APPLICATION PAGE)
+========================= */
+form {
+    width: 85%;
+    max-width: 600px;
+    margin: 20px auto;
+    background-color: #3b4a5c;
+    padding: 25px;
+    border-radius: 10px;
+}
+
+label {
+    display: block;
+    margin-top: 10px;
+    font-weight: bold;
+}
+
+input, select {
+    width: 100%;
+    padding: 10px;
+    margin-top: 5px;
+    border: none;
+    border-radius: 5px;
+    outline: none;
+}
+
+/* =========================
+   BUTTONS (VERTICAL)
+========================= */
+button {
+    background-color: #1f2a38;
+    color: white;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 16px;
+
+    display: block;
+    width: 220px;
+    margin: 10px auto;
+
+    transition: 0.3s;
+}
+
+button:hover {
+    background-color: #111a24;
+}
+
+/* =========================
+   FOOTER
+========================= */
+footer {
+    background-color: #1f2a38;
+    color: white;
+    text-align: center;
+    padding: 20px;
+    margin-top: 30px;
+}
+
+footer a {
+    color: #cfd6dd;
+    text-decoration: none;
+    display: block;
+    margin-top: 10px;
+}
+
+footer a:hover {
+    color: #ffffff;
+}
+
+/* =========================
+   RESPONSIVE DESIGN
+========================= */
+@media (max-width: 768px) {
+
+    nav {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    nav a {
+        width: 100%;
+        text-align: center;
+    }
+
+    .main {
+        width: 95%;
+        padding: 15px;
+    }
+
+    .slideshow {
+        height: 250px;
+    }
+
+    button {
+        width: 90%;
+    }
+}

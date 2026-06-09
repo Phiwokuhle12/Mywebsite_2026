@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Toli senior Secondary website</title>
+        <link rel="stylesheet" href="Style.css">
+    </head>
+    <body class="registration">
+        <header>
+             <nav>
+             <a href="index.html">Home</a>
+                <a href="About.html">About</a>
+                <a href="Application.html">Application</a>
+                <a href="Contact.html">Contact</a>
+           </nav>
+        </header>
+        <center>
+        <h1 id="myh1">Registration Page</h1>
+        </center>
+        <br><br>
+        <form id="registrationForm">
+        <div>
+        <label for="name">Name: </label>
+        <input type="text" id="name" placeholder="Enter your name" required>
+        </div>
+
+        <br>
+        <div>
+        <label for="surname">Surname: </label>
+        <input type ="text" id="surname" placeholder="Enter your surname" required>
+        </div>
+        <br>
+        <div>
+            <label for="id">Identity number: </label>
+            <input type="text" id="id_number" placeholder="Enter your id" maxlength="13" required>
+        </div>
+        <br>
+        <div>
+            <label for="gender">Gender: </label>
+            <select id="gender">
+                <option value="">-----Select Gender-----</option>
+                <option value="male"> Male</option>
+                <option value="female"> female</option>
+                <option value="Other">other</option>
+            </select>
+        </div>
+        <br>
+        <div>
+        <label for="dot">Date of birth: </label>
+        <input type="date" id="dob" name="dot" min="2000-01-01" max="2010-12-31" required>
+        </div>
+        <br>
+        <div>
+            <label for="age">Age: </label>
+            <input type="number" id="age" name="age" placeholder="Enter your Age" required>
+        </div>
+        <br>
+        <div>
+            <label for="email">Email: </label>
+            <input type="text" id="email" name="email" placeholder="Enter your Email" required>
+        </div>
+        <br>
+        <div>
+            <label for="username">Username: </label>
+            <input type="text" id="username" name="username" placeholder="Enter your username" required>
+        </div>
+        <br>
+        <div>
+            <label for="password">Password: </label>
+            <input type="password" id="password" name="password" placeholder="Enter your Password" required>
+        </div>
+        <br>
+        <div>
+            <label for="password">Confirm Password: </label>
+            <input type="password" name="cpassword" id="Cpassword" placeholder="Re-enter your password" required>
+        </div>
+        <br>
+        
+
+        <center>
+            <button type="button" id="back"> back</button>
+            <button type="button" id="save">Save</button>
+       <button type="submit" id="submit">Submit</button>
+    </center>
+    </form>
+    <script>
+        //This is the code for the submit button
+        document.getElementById("registrationForm").addEventListener("submit", async function(e) {
+    e.preventDefault();
+
+    //this line of code verify the password
+
+    if (document.getElementById("password").value !== document.getElementById("Cpassword").value) {
+    alert("Passwords do not match!");
+    return;
+    }
+
+    const data = {
+        name: document.getElementById("name").value,
+        surname: document.getElementById("surname").value,
+        id_number: document.getElementById("id_number").value,
+        gender: document.getElementById("gender").value,
+        dob: document.getElementById("dob").value,
+        age: document.getElementById("age").value,
+        email: document.getElementById("email").value,
+        username: document.getElementById("username").value,
+        password: document.getElementById("password").value
+    };
+
+    const response = await fetch("http://localhost:3000/register", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify(data)
+    });
+    
+    const result = await response.text();
+    alert(result);
+    document.getElementById("registrationForm").reset();
+});
+
+
+//this is the back  button js code
+document.getElementById("back").addEventListener("click", function () {
+    window.history.back();
+});
+
+
+//This is the code for the save button
+ document.getElementById("save").addEventListener("click", function () {
+
+    if (document.getElementById("password").value !== document.getElementById("Cpassword").value) {
+        alert("Passwords do not match!");
+        return;
+    }
+
+    const data = {
+        name: document.getElementById("name").value,
+        surname: document.getElementById("surname").value,
+        id_number: document.getElementById("id_number").value,
+        gender: document.getElementById("gender").value,
+        dob: document.getElementById("dob").value,
+        age: document.getElementById("age").value,
+        email: document.getElementById("email").value,
+        username: document.getElementById("username").value,
+        password: document.getElementById("password").value
+    };
+
+    localStorage.setItem("savedStudent", JSON.stringify(data));
+
+    alert("Data saved locally (not sent to database)");
+});
+//Auto-fill form
+window.addEventListener("load", function () {
+    const saved = localStorage.getItem("savedStudent");
+
+    if (saved) {
+        const data = JSON.parse(saved);
+
+        document.getElementById("name").value = data.name;
+        document.getElementById("surname").value = data.surname;
+        document.getElementById("id_number").value = data.id_number;
+        document.getElementById("gender").value = data.gender;
+        document.getElementById("dob").value = data.dob;
+        document.getElementById("age").value = data.age;
+        document.getElementById("email").value = data.email;
+        document.getElementById("username").value = data.username;
+        document.getElementById("password").value = data.password;
+    }
+});
+    </script>
+    </body>
+    
+    
+</html>
